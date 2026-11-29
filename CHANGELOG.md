@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-11-29
+
+### Fixed
+
+- Claude Code auto mode: the guard denies a merge into `develop` or `main` with the `WORKFLOW_GUARD_APPROVE=<N>` hint instead of an `ask` the auto-mode classifier decides on its own; merges into `epic/*` are unaffected (#119)
+
 ## [1.6.0] - 2026-11-19
 
 ### Added
@@ -154,6 +160,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CONTRIBUTING.md contribution guidelines
 - GitHub issue and PR templates
 
+[1.6.1]: https://github.com/qubernetic/git-workflow-agent-skill/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/qubernetic/git-workflow-agent-skill/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/qubernetic/git-workflow-agent-skill/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/qubernetic/git-workflow-agent-skill/compare/v1.3.0...v1.4.0
