@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Claude Code auto mode: the guard denies a merge into `develop` or `main` with the `WORKFLOW_GUARD_APPROVE=<N>` hint instead of an `ask` the auto-mode classifier decides on its own; merges into `epic/*` are unaffected (#119)
+
 ## [1.6.0] - 2026-11-19
 
 ### Added

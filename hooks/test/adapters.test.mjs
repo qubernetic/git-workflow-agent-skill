@@ -67,6 +67,15 @@ test('claude: develop merge asks by default, denies with approval hint under byp
   assert.match(o.permissionDecisionReason, /WORKFLOW_GUARD_APPROVE=5/);
 });
 
+test('claude: auto mode denies a develop merge with the approval hint; the approved rerun passes', async () => {
+  const cmd = 'gh pr merge 5 --merge --delete-branch';
+  const o = decision(await claude.preToolUse(bash(cmd, { permission_mode: 'auto' }), { env, exec }));
+  assert.equal(o.permissionDecision, 'deny');
+  assert.match(o.permissionDecisionReason, /WORKFLOW_GUARD_APPROVE=5/);
+  const r = await claude.preToolUse(bash(`WORKFLOW_GUARD_APPROVE=5 ${cmd}`, { permission_mode: 'auto' }), { env, exec });
+  assert.equal(r.stdout, '');
+});
+
 test('codex: shell array gh pr merge --squash denied', async () => {
   const r = await codex.preToolUse(fixture('codex-shell-merge.json'), { env, exec });
   assert.equal(decision(r).permissionDecision, 'deny');
